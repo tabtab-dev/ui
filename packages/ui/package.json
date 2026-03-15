@@ -1,0 +1,60 @@
+{
+  "name": "@tabtab/ui",
+  "version": "0.0.1",
+  "description": "TabTab UI Component Library",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.ts",
+  "types": "./dist/index.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.ts",
+      "import": "./dist/index.ts"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.ts",
+      "import": "./dist/components/*/index.ts"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "unbuild",
+    "dev": "unbuild --stub",
+    "stub": "unbuild --stub",
+    "clean": "rimraf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@internationalized/date": "catalog:",
+    "@tabtab/utils": "workspace:*",
+    "@tanstack/vue-table": "catalog:",
+    "@unovis/vue": "catalog:",
+    "@vee-validate/zod": "catalog:",
+    "@vueuse/core": "catalog:",
+    "class-variance-authority": "catalog:",
+    "embla-carousel": "catalog:",
+    "embla-carousel-vue": "catalog:",
+    "lucide-vue-next": "catalog:",
+    "reka-ui": "catalog:",
+    "vaul-vue": "catalog:",
+    "vee-validate": "catalog:",
+    "vue-input-otp": "catalog:",
+    "vue-sonner": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tabtab/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "unbuild": "catalog:",
+    "vue-tsc": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.0.0"
+  }
+}

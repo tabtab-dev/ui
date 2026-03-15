@@ -1,0 +1,42 @@
+import { defineBuildConfig } from 'unbuild'
+
+export default defineBuildConfig({
+  failOnWarn: false,
+  entries: [
+    {
+      builder: 'mkdist',
+      input: './src',
+      outDir: './dist',
+      ext: 'js',
+      pattern: ['**/*.ts', '**/*.vue'],
+      loaders: ['vue'],
+    },
+  ],
+  clean: true,
+  declaration: true,
+  externals: [
+    'vue',
+    'vue-router',
+    '@vueuse/core',
+    'tailwindcss',
+    'class-variance-authority',
+    'clsx',
+    'tailwind-merge',
+    'lucide-vue-next',
+    'reka-ui',
+    '@tanstack/vue-table',
+    '@tanstack/vue-virtual',
+    '@unovis/vue',
+    '@internationalized/date',
+    'embla-carousel',
+    'embla-carousel-vue',
+    'vaul-vue',
+    'vee-validate',
+    '@vee-validate/zod',
+    'vue-input-otp',
+    'vue-sonner',
+    'zod',
+    'tw-animate-css',
+    '@tabtab/utils',
+  ],
+})

@@ -1,0 +1,36 @@
+{
+  "name": "@tabtab/node-utils",
+  "version": "0.0.1",
+  "private": true,
+  "bin": {
+    "tabtab-dev": "./bin/dev-cli.mjs"
+  },
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "stub": "tsdown",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.10.0",
+    "@manypkg/get-packages": "^3.0.0",
+    "chalk": "^5.3.0",
+    "consola": "^3.2.0",
+    "execa": "^9.0.0",
+    "find-up": "^7.0.0",
+    "picocolors": "^1.1.0"
+  },
+  "devDependencies": {
+    "rimraf": "catalog:",
+    "tsdown": "latest"
+  }
+}

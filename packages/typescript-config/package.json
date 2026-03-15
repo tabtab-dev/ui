@@ -1,0 +1,16 @@
+{
+  "name": "@tabtab/typescript-config",
+  "version": "0.0.1",
+  "private": true,
+  "files": [
+    "*.json"
+  ],
+  "exports": {
+    ".": "./base.json",
+    "./base": "./base.json",
+    "./vue": "./vue.json"
+  },
+  "scripts": {
+    "clean": "echo 'No dist to clean'"
+  }
+}

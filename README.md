@@ -144,7 +144,7 @@ ui/
 │   │   │   ├── views/       # 页面视图
 │   │   │   └── i18n/        # 国际化配置
 │   │   └── public/          # 静态资源
-│   └── playground/             # 组件演示应用
+│   └── playground/          # 组件演示应用
 ├── packages/                 # 包目录
 │   ├── ui/                  # UI 组件库
 │   │   └── src/components/  # 布局和 UI 组件
@@ -187,9 +187,6 @@ pnpm dev:admin
 
 # 单独启动 Playground
 pnpm dev:playground
-
-# 单独启动 Website
-pnpm dev:website
 ```
 
 ### 构建生产版本

@@ -1,0 +1,9 @@
+{
+  "extends": "@tabtab/typescript-config",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
