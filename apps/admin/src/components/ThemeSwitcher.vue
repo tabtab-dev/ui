@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@tabtab/ui'
 import { useThemeStore, type ThemeMode } from '@/stores/theme'
-import { SunIcon, MoonIcon, MonitorIcon } from '@/components/icons'
+import { Sun, Moon, Monitor } from 'lucide-vue-next'
 
 /**
  * ThemeSwitcher - 主题切换组件
@@ -58,17 +58,17 @@ function handleToggle(event: MouseEvent) {
           @click="handleToggle"
         >
           <Transition name="theme-icon" mode="out-in">
-            <SunIcon
+            <Sun
               v-if="getThemeIcon(themeStore.themeMode) === 'sun'"
               :size="20"
               class="text-amber-500"
             />
-            <MoonIcon
+            <Moon
               v-else-if="getThemeIcon(themeStore.themeMode) === 'moon'"
               :size="20"
               class="text-indigo-400"
             />
-            <MonitorIcon v-else :size="20" />
+            <Monitor v-else :size="20" />
           </Transition>
           <span class="sr-only">切换主题</span>
         </Button>

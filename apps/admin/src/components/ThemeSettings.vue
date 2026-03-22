@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Palette } from 'lucide-vue-next'
+import { Palette, Sun, Moon, Monitor, RotateCcw } from 'lucide-vue-next'
 import { ref, computed } from 'vue'
 import {
   Button,
@@ -19,7 +19,6 @@ import {
 } from '@tabtab/ui'
 import { useThemeStore, type ThemeMode, type ThemeColor } from '@/stores/theme'
 import type { LayoutMode, LayoutVariant } from '@tabtab/ui'
-import { SunIcon, MoonIcon, MonitorIcon, ResetIcon } from '@/components/icons'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -204,7 +203,7 @@ function handleReset() {
                 :aria-pressed="themeStore.themeMode === option.value"
                 @click="themeStore.setThemeMode(option.value)"
               >
-                <SunIcon
+                <Sun
                   v-if="option.icon === 'sun'"
                   :size="20"
                   :class="
@@ -213,7 +212,7 @@ function handleReset() {
                       : 'text-amber-500'
                   "
                 />
-                <MoonIcon
+                <Moon
                   v-else-if="option.icon === 'moon'"
                   :size="20"
                   :class="
@@ -222,7 +221,7 @@ function handleReset() {
                       : 'text-indigo-400'
                   "
                 />
-                <MonitorIcon
+                <Monitor
                   v-else
                   :size="20"
                   :class="themeStore.themeMode === option.value ? 'text-primary-foreground' : ''"
@@ -546,7 +545,7 @@ function handleReset() {
               aria-label="Reset to default settings"
               @click="handleReset"
             >
-              <ResetIcon :size="16" class="mr-2" />
+              <RotateCcw :size="16" class="mr-2" />
               {{ t('settings.resetToDefault') }}
             </Button>
           </div>

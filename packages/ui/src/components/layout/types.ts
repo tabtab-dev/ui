@@ -45,6 +45,13 @@ export interface LayoutHeaderProps {
   fixed?: boolean
   bordered?: boolean
   class?: HTMLAttributes['class']
+  slots?: {
+    logo?: true
+    breadcrumb?: true
+    nav?: true
+    actions?: true
+    default?: true
+  }
 }
 
 export interface LayoutSidebarProps {

@@ -16,7 +16,7 @@
 
 ## ✨ 预览
 
-本项目包含的主要应用：
+本项目包含两个主要应用：
 
 ### Admin - 后台管理系统
 
@@ -51,15 +51,16 @@ Admin 是一个功能完整的 Vue 3 后台管理系统模板，支持 **5 种�
   </tr>
 </table>
 
-| 布局模式 | 说明 |
-|----------|------|
-| **Sidebar** | 经典侧边栏布局，适合菜单较多的后台系统 |
-| **Double Sidebar** | 双栏侧边栏布局，适合菜单层级较深的系统 |
-| **Top Nav** | 顶部导航布局，适合菜单较少的轻量级系统 |
-| **Mixed** | 混合布局，顶部一级导航 + 侧边栏二级导航 |
-| **Mixed Double** | 混合双栏布局，顶部一级导航 + 双栏二级/三级导航 |
+| 布局模式           | 说明                                           |
+| ------------------ | ---------------------------------------------- |
+| **Sidebar**        | 经典侧边栏布局，适合菜单较多的后台系统         |
+| **Double Sidebar** | 双栏侧边栏布局，适合菜单层级较深的系统         |
+| **Top Nav**        | 顶部导航布局，适合菜单较少的轻量级系统         |
+| **Mixed**          | 混合布局，顶部一级导航 + 侧边栏二级导航        |
+| **Mixed Double**   | 混合双栏布局，顶部一级导航 + 双栏二级/三级导航 |
 
 主要功能特性：
+
 - 🔄 布局模式实时切换
 - 🌓 明暗主题切换
 - 🌐 中英文国际化
@@ -71,21 +72,20 @@ Admin 是一个功能完整的 Vue 3 后台管理系统模板，支持 **5 种�
 
 组件演示应用，用于开发和测试 UI 组件。
 
-
 ---
 
 ## 🚀 技术栈
 
-| 类别 | 技术 |
-|------|------|
-| **核心框架** | [Vue 3](https://vuejs.org/) · [TypeScript](https://www.typescriptlang.org/) |
-| **构建工具** | [Vite Plus](https://github.com/voidzero-dev/vite-plus) (Rolldown) |
-| **样式方案** | [Tailwind CSS v4](https://tailwindcss.com/) |
-| **UI 组件** | [shadcn-vue](https://www.shadcn-vue.com/) · [Reka UI](https://reka-ui.com/) |
-| **状态管理** | [Pinia](https://pinia.vuejs.org/) · pinia-plugin-persistedstate |
-| **路由方案** | [Vue Router 4](https://router.vuejs.org/) |
-| **国际化** | [Vue I18n](https://vue-i18n.intlify.dev/) |
-| **工具库** | [VueUse](https://vueuse.org/) |
+| 类别         | 技术                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| **核心框架** | [Vue 3](https://vuejs.org/) · [TypeScript](https://www.typescriptlang.org/)                            |
+| **构建工具** | [Vite Plus](https://github.com/voidzero-dev/vite-plus) (Rolldown)                                      |
+| **样式方案** | [Tailwind CSS v4](https://tailwindcss.com/)                                                            |
+| **UI 组件**  | [shadcn-vue](https://www.shadcn-vue.com/) · [Reka UI](https://reka-ui.com/)                            |
+| **状态管理** | [Pinia](https://pinia.vuejs.org/) · pinia-plugin-persistedstate                                        |
+| **路由方案** | [Vue Router 4](https://router.vuejs.org/)                                                              |
+| **国际化**   | [Vue I18n](https://vue-i18n.intlify.dev/)                                                              |
+| **工具库**   | [VueUse](https://vueuse.org/)                                                                          |
 | **Monorepo** | [pnpm Workspaces](https://pnpm.io/workspaces) · [Vite Plus](https://github.com/voidzero-dev/vite-plus) |
 
 ### 为什么选择 Vite Plus？
@@ -138,21 +138,24 @@ ui/
 │   │   ├── src/
 │   │   │   ├── components/  # 业务组件
 │   │   │   ├── composables/ # 组合式函数
+│   │   │   ├── config/      # 配置文件
+│   │   │   ├── constants/   # 常量定义
+│   │   │   ├── i18n/        # 国际化配置
 │   │   │   ├── layouts/     # 布局组件
 │   │   │   ├── router/      # 路由配置
-│   │   │   ├── stores/       # Pinia 状态管理
-│   │   │   ├── views/       # 页面视图
-│   │   │   └── i18n/        # 国际化配置
+│   │   │   ├── stores/      # Pinia 状态管理
+│   │   │   ├── types/       # 类型定义
+│   │   │   └── views/       # 页面视图
 │   │   └── public/          # 静态资源
 │   └── playground/          # 组件演示应用
 ├── packages/                 # 包目录
 │   ├── ui/                  # UI 组件库
 │   │   └── src/components/  # 布局和 UI 组件
 │   ├── styles/              # 样式包
-│   └── typescript-config/   # TypeScript 配置
+│   ├── typescript-config/   # TypeScript 配置
+│   └── utils/               # 工具函数
 └── internal/                # 内部工具
-    ├── node-utils/          # Node 工具
-    └── vite-config/         # Vite 配置
+    └── dev-cli/             # 开发 CLI 工具
 ```
 
 ---
@@ -224,15 +227,20 @@ pnpm fmt
 
 ```vue
 <script setup lang="ts">
-import { Layout, LayoutHeader, LayoutContent, AppSidebar } from '@tabtab/ui'
+import { Layout, LayoutHeader, LayoutContent, LayoutSidebarApp } from '@tabtab/ui'
 
 // 布局模式：sidebar | double-sidebar | top-nav | mixed | mixed-double
 const mode = ref('sidebar')
+// 菜单配置
+const menus = ref([
+  { key: 'dashboard', title: '仪表盘', path: '/dashboard' },
+  { key: 'users', title: '用户管理', path: '/users' },
+])
 </script>
 
 <template>
   <Layout :mode="mode">
-    <AppSidebar :menus="menus" />
+    <LayoutSidebarApp :menus="menus" />
     <LayoutContent>
       <LayoutHeader>
         <!-- 顶部内容 -->
@@ -245,13 +253,13 @@ const mode = ref('sidebar')
 
 ### 布局模式说明
 
-| 模式 | 描述 | 适用场景 |
-|------|------|----------|
-| `sidebar` | 经典侧边栏布局 | 菜单较多的后台系统 |
-| `double-sidebar` | 双栏侧边栏布局 | 菜单层级较深的系统 |
-| `top-nav` | 顶部导航布局 | 菜单较少的轻量级系统 |
-| `mixed` | 混合布局 | 顶部一级导航 + 侧边栏二级导航 |
-| `mixed-double` | 混合双栏布局 | 顶部一级导航 + 双栏二级/三级导航 |
+| 模式             | 描述           | 适用场景                         |
+| ---------------- | -------------- | -------------------------------- |
+| `sidebar`        | 经典侧边栏布局 | 菜单较多的后台系统               |
+| `double-sidebar` | 双栏侧边栏布局 | 菜单层级较深的系统               |
+| `top-nav`        | 顶部导航布局   | 菜单较少的轻量级系统             |
+| `mixed`          | 混合布局       | 顶部一级导航 + 侧边栏二级导航    |
+| `mixed-double`   | 混合双栏布局   | 顶部一级导航 + 双栏二级/三级导航 |
 
 ---
 
@@ -266,7 +274,7 @@ UI 组件库，提供布局组件和基础 UI 组件：
 - `LayoutContent` — 内容区域组件
 - `LayoutPage` — 页面容器组件
 - `LayoutTabs` — 标签页组件
-- `AppSidebar` — 侧边栏组件
+- `LayoutSidebarApp` — 侧边栏组件
 - `DoubleSidebar` — 双栏侧边栏组件
 - `Breadcrumb` — 面包屑组件
 - 等...
@@ -274,6 +282,10 @@ UI 组件库，提供布局组件和基础 UI 组件：
 ### @tabtab/styles
 
 全局样式包，提供 CSS 变量和全局样式。
+
+### @tabtab/utils
+
+工具函数包，提供常用的 CSS 和组件工具函数。
 
 ---
 

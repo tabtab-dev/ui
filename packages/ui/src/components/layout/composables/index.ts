@@ -1,8 +1,8 @@
 export {
-  useSidebar,
+  useLayoutSidebar,
   defaultSidebarConfig,
   type SidebarConfig,
-  type SidebarMenuItem,
+  type LayoutSidebarMenuItem,
 } from './useSidebar'
 export {
   useMenuUtils,

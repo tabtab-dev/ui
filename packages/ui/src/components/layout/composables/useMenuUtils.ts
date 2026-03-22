@@ -1,5 +1,5 @@
 import type { ComputedRef, Ref } from 'vue'
-import type { SidebarMenuItem } from '../sidebar/config'
+import type { LayoutSidebarMenuItem } from '../sidebar/config'
 import { useRoute } from 'vue-router'
 
 export type MatchMode = 'exact' | 'startsWith' | 'smart'
@@ -19,16 +19,22 @@ export function useMenuUtils(options: UseMenuUtilsOptions = {}) {
   const { expandedKeys, matchMode = 'smart' } = options
 
   /**
+   * 获取当前路径
+   */
+  function getCurrentPath(): string | undefined {
+    return route?.path
+  }
+
+  /**
    * 判断菜单项是否激活
    */
   function isActive(path: string): boolean {
-    // 防御性检查：确保 path 和 route 都存在且有效
+    // 防御性检查：确保 path 存在且有效
     if (!path) {
       return false
     }
 
-    // route 可能在 SSR 或生产构建初始化时还未准备好
-    const currentPath = route?.path
+    const currentPath = getCurrentPath()
     if (!currentPath) {
       return false
     }
@@ -84,10 +90,10 @@ export function useMenuUtils(options: UseMenuUtilsOptions = {}) {
   /**
    * 根据路径获取需要展开的菜单 keys
    */
-  function getExpandedKeysByPath(menus: SidebarMenuItem[]): Set<string> {
+  function getExpandedKeysByPath(menus: LayoutSidebarMenuItem[]): Set<string> {
     const keys = new Set<string>()
 
-    function traverse(items: SidebarMenuItem[], parentKeys: string[] = []): boolean {
+    function traverse(items: LayoutSidebarMenuItem[], parentKeys: string[] = []): boolean {
       for (const item of items) {
         const currentKeys = [...parentKeys, item.key]
 

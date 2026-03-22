@@ -6,30 +6,30 @@
     "dist"
   ],
   "type": "module",
-  "main": "./dist/index.ts",
-  "types": "./dist/index.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.ts",
-      "import": "./dist/index.ts"
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
     },
-    "./components/*": {
-      "types": "./dist/components/*/index.ts",
-      "import": "./dist/components/*/index.ts"
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "import": "./dist/vite.mjs"
     }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "unbuild",
-    "dev": "unbuild --stub",
-    "stub": "unbuild --stub",
-    "clean": "rimraf dist",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "stub": "tsdown",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@internationalized/date": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@tabtab/utils": "workspace:*",
     "@tanstack/vue-table": "catalog:",
     "@unovis/vue": "catalog:",
@@ -48,12 +48,15 @@
   },
   "devDependencies": {
     "@tabtab/typescript-config": "workspace:*",
+    "@tsdown/css": "^0.21.4",
     "@types/node": "catalog:",
+    "tsdown": "^0.21.4",
     "typescript": "catalog:",
-    "unbuild": "catalog:",
+    "unplugin-vue": "^7.1.1",
     "vue-tsc": "catalog:"
   },
   "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
     "vue": "^3.5.0",
     "vue-router": "^4.0.0"
   }

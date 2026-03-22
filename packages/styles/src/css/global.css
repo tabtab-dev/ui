@@ -131,5 +131,8 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    /* 默认禁用文本选择，防止非输入区域出现光标闪烁 */
+    user-select: none;
+    -webkit-user-select: none;
   }
 }

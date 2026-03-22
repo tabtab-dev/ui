@@ -162,22 +162,6 @@ async function handleLogin() {
     <div
       class="w-full lg:w-1/2 xl:w-[45%] flex items-center justify-center p-6 sm:p-8 lg:p-12 relative"
     >
-      <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          class="absolute top-20 right-20 w-64 h-64 rounded-full blur-[80px] opacity-50 transition-colors duration-500"
-          :style="{ backgroundColor: themeStore.currentColors?.primary || 'oklch(0.205 0 0)' }"
-        />
-        <div
-          class="absolute bottom-20 left-20 w-48 h-48 rounded-full blur-[60px] opacity-30 transition-colors duration-500"
-          :style="{
-            backgroundColor:
-              themeStore.currentColors?.accent ||
-              themeStore.currentColors?.primary ||
-              'oklch(0.205 0 0)',
-          }"
-        />
-      </div>
-
       <div class="absolute top-6 right-6 z-20">
         <Button
           variant="ghost"

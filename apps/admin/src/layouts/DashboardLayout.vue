@@ -4,8 +4,8 @@ import {
   LayoutHeader,
   LayoutContent,
   LayoutPage,
-  DoubleSidebar,
-  AppSidebar,
+  LayoutDoubleSidebar,
+  LayoutSidebarApp,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbList,
@@ -16,17 +16,14 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  TopNavItem,
-  useLayoutSidebar,
-  defaultSidebarConfig,
+  LayoutTopNavItem,
   isComponent,
   type LayoutSidebarMenuItem,
   type MenuItem,
-  AppLogo,
-  UserAvatar,
-  SidebarFooter,
-  DoubleSidebarFooter,
-  LayoutSearch,
+  LayoutSidebarLogo,
+  LayoutSidebarUserAvatar,
+  LayoutSidebarFooter,
+  LayoutDoubleSidebarFooter,
   LayoutTabs,
   LayoutSidebarTrigger,
 } from '@tabtab/ui'
@@ -37,10 +34,7 @@ import { useUserStore } from '@/stores/user'
 import { useThemeStore } from '@/stores/theme'
 import { useTabsStore } from '@/stores/tabs'
 import { useRouteMenu, handleExternalLink } from '@/composables/useRouteMenu'
-import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
-import ThemeSettings from '@/components/ThemeSettings.vue'
-import LanguageSwitch from '@/components/LanguageSwitch.vue'
-import Notification from '@/components/Notification.vue'
+import HeaderActions from '@/components/HeaderActions.vue'
 
 /**
  * DashboardLayout - 仪表盘主布局组件
@@ -182,6 +176,17 @@ const sidebarMenus = computed<LayoutSidebarMenuItem[]>(() => {
 })
 
 const activeNav = computed(() => route.path)
+
+/**
+ * 当前激活的单栏侧边栏菜单项 key
+ * 类似 activeDoubleSidebarId，用于 sidebar 模式
+ */
+const activeSidebarId = computed(() => {
+  if (activeMenuItem.value?.item) {
+    return activeMenuItem.value.item.id
+  }
+  return route.name?.toString() || ''
+})
 
 /**
  * 处理用户登出
@@ -506,28 +511,23 @@ onUnmounted(() => {
         </template>
 
         <template #actions>
-          <div class="flex items-center gap-2">
-            <LayoutSearch
-              :menu-items="visibleMenuItems"
-              :placeholder="t('common.searchMenu')"
-              :description="t('common.searchDescription')"
-              :empty-text="t('common.searchEmpty')"
-              :group-titles="{
-                recent: t('common.recentAccess'),
-                navigation: t('common.navigation'),
-                actions: t('common.actions'),
-              }"
-            />
-            <Notification />
-            <LanguageSwitch mode="dropdown" size="icon" variant="ghost" />
-            <ThemeSwitcher />
-            <ThemeSettings />
-          </div>
+          <HeaderActions
+            :visible-menu-items="visibleMenuItems"
+            :placeholder="t('common.searchMenu')"
+            :description="t('common.searchDescription')"
+            :empty-text="t('common.searchEmpty')"
+            :group-titles="{
+              recent: t('common.recentAccess'),
+              navigation: t('common.navigation'),
+              actions: t('common.actions'),
+            }"
+            :show-theme-settings="true"
+          />
         </template>
       </LayoutHeader>
 
       <div class="flex flex-1 min-h-0 overflow-hidden h-full">
-        <DoubleSidebar
+        <LayoutDoubleSidebar
           v-if="hasSidebarContent"
           :items="sidebarMenuItems"
           :active-id="activeDoubleSidebarId"
@@ -536,11 +536,11 @@ onUnmounted(() => {
         >
           <template #logo>
             <div class="flex h-12 w-full items-center justify-center border-b border-border/30">
-              <AppLogo size="sm" />
+              <LayoutSidebarLogo size="sm" />
             </div>
           </template>
           <template #footer>
-            <DoubleSidebarFooter
+            <LayoutDoubleSidebarFooter
               :user-name="userStore.user?.name || 'Admin'"
               :avatar-src="userStore.defaultAvatar"
               :label-logged-in="t('common.loggedIn')"
@@ -550,7 +550,7 @@ onUnmounted(() => {
               @settings="() => {}"
             />
           </template>
-        </DoubleSidebar>
+        </LayoutDoubleSidebar>
 
         <LayoutContent class="flex-1 min-w-0" :fixed-header="themeStore.tabsFixed">
           <template #header>
@@ -623,27 +623,26 @@ onUnmounted(() => {
           </template>
 
           <template #actions>
-            <div class="flex items-center gap-2">
-              <LayoutSearch :menu-items="visibleMenuItems" :placeholder="t('common.searchMenu')" />
-              <Notification />
-              <LanguageSwitch mode="dropdown" size="icon" variant="ghost" />
-              <ThemeSwitcher />
-              <ThemeSettings />
-            </div>
+            <HeaderActions
+              :visible-menu-items="visibleMenuItems"
+              :placeholder="t('common.searchMenu')"
+              :show-theme-settings="true"
+            />
           </template>
         </LayoutHeader>
 
         <div class="flex flex-1 min-h-0 overflow-hidden h-full">
-          <AppSidebar
+          <LayoutSidebarApp
             :menus="sidebarMenus"
             :collapsed="sidebarCollapsed"
             :width="themeStore.sidebarWidth"
+            :active-id="activeSidebarId"
             class="h-full"
             @navigate="handleSidebarNavigate"
             @update:collapsed="sidebarCollapsed = $event"
           >
             <template #logo>
-              <AppLogo size="sm" />
+              <LayoutSidebarLogo size="sm" />
             </template>
             <template #sidebar-title>
               <div v-if="!sidebarCollapsed" class="flex flex-col min-w-0">
@@ -662,7 +661,7 @@ onUnmounted(() => {
               <span>{{ t('common.expandSidebar') }}</span>
             </template>
             <template #footer="{ collapsed }">
-              <SidebarFooter
+              <LayoutSidebarFooter
                 :collapsed="collapsed"
                 :user-name="userStore.user?.name || 'Admin'"
                 :user-email="userStore.user?.email || 'user@example.com'"
@@ -674,7 +673,7 @@ onUnmounted(() => {
                 @settings="() => {}"
               />
             </template>
-          </AppSidebar>
+          </LayoutSidebarApp>
 
           <LayoutContent class="flex-1 min-w-0" :fixed-header="themeStore.tabsFixed">
             <template #header>
@@ -708,16 +707,17 @@ onUnmounted(() => {
 
     <!-- sidebar 模式 -->
     <template v-else-if="hasSidebar">
-      <AppSidebar
+      <LayoutSidebarApp
         v-show="!layoutRef?.hidden"
         :menus="sidebarMenus"
         :collapsed="sidebarCollapsed"
         :width="themeStore.sidebarWidth"
+        :active-id="activeSidebarId"
         @navigate="handleSidebarNavigate"
         @update:collapsed="sidebarCollapsed = $event"
       >
         <template #logo>
-          <AppLogo size="sm" />
+          <LayoutSidebarLogo size="sm" />
         </template>
         <template #sidebar-title>
           <div v-if="!sidebarCollapsed" class="flex flex-col min-w-0">
@@ -732,7 +732,7 @@ onUnmounted(() => {
           <span>{{ t('common.expandSidebar') }}</span>
         </template>
         <template #footer="{ collapsed }">
-          <SidebarFooter
+          <LayoutSidebarFooter
             :collapsed="collapsed"
             :user-name="userStore.user?.name || 'Admin'"
             :user-email="userStore.user?.email || 'user@example.com'"
@@ -744,7 +744,7 @@ onUnmounted(() => {
             @settings="() => {}"
           />
         </template>
-      </AppSidebar>
+      </LayoutSidebarApp>
 
       <LayoutContent :fixed-header="themeStore.tabsFixed">
         <template #header>
@@ -764,16 +764,11 @@ onUnmounted(() => {
             </template>
 
             <template #actions>
-              <div class="flex items-center gap-2">
-                <LayoutSearch
-                  :menu-items="visibleMenuItems"
-                  :placeholder="t('common.searchMenu')"
-                />
-                <Notification />
-                <LanguageSwitch mode="dropdown" size="icon" variant="ghost" />
-                <ThemeSwitcher />
-                <ThemeSettings />
-              </div>
+              <HeaderActions
+                :visible-menu-items="visibleMenuItems"
+                :placeholder="t('common.searchMenu')"
+                :show-theme-settings="true"
+              />
             </template>
           </LayoutHeader>
 
@@ -805,7 +800,7 @@ onUnmounted(() => {
 
     <!-- double-sidebar 模式 -->
     <template v-else-if="hasDoubleSidebar">
-      <DoubleSidebar
+      <LayoutDoubleSidebar
         :items="sidebarMenuItems"
         :active-id="activeDoubleSidebarId"
         :fixed="true"
@@ -813,11 +808,11 @@ onUnmounted(() => {
       >
         <template #logo>
           <div class="flex h-12 w-full items-center justify-center border-b border-border/30">
-            <AppLogo size="sm" />
+            <LayoutSidebarLogo size="sm" />
           </div>
         </template>
         <template #footer>
-          <DoubleSidebarFooter
+          <LayoutDoubleSidebarFooter
             :user-name="userStore.user?.name || 'Admin'"
             :avatar-src="userStore.defaultAvatar"
             :label-logged-in="t('common.loggedIn')"
@@ -827,7 +822,7 @@ onUnmounted(() => {
             @settings="() => {}"
           />
         </template>
-      </DoubleSidebar>
+      </LayoutDoubleSidebar>
 
       <LayoutContent :fixed-header="themeStore.tabsFixed">
         <template #header>
@@ -843,16 +838,11 @@ onUnmounted(() => {
             </template>
 
             <template #actions>
-              <div class="flex items-center gap-2">
-                <LayoutSearch
-                  :menu-items="visibleMenuItems"
-                  :placeholder="t('common.searchMenu')"
-                />
-                <Notification />
-                <LanguageSwitch mode="dropdown" size="icon" variant="ghost" />
-                <ThemeSwitcher />
-                <ThemeSettings />
-              </div>
+              <HeaderActions
+                :visible-menu-items="visibleMenuItems"
+                :placeholder="t('common.searchMenu')"
+                :show-theme-settings="true"
+              />
             </template>
           </LayoutHeader>
 
@@ -889,18 +879,18 @@ onUnmounted(() => {
           <LayoutHeader v-if="showHeader">
             <template #logo>
               <div class="flex items-center gap-2">
-                <AppLogo size="sm" />
+                <LayoutSidebarLogo size="sm" />
                 <span class="font-semibold">{{ t('common.appName') }}</span>
               </div>
             </template>
 
             <template #nav>
               <nav v-if="showTopNav" class="flex items-center gap-1" aria-label="主导航">
-                <TopNavItem
+                <LayoutTopNavItem
                   v-for="item in visibleMenuItems"
                   :key="item.id"
                   :item="item"
-                  :active="isTopNavItemActive(item)"
+                  :active-id="activeSidebarId"
                   @navigate="handleTopNavNavigate"
                 />
               </nav>
@@ -908,14 +898,11 @@ onUnmounted(() => {
 
             <template #actions>
               <div class="flex items-center gap-2">
-                <LayoutSearch
-                  :menu-items="visibleMenuItems"
+                <HeaderActions
+                  :visible-menu-items="visibleMenuItems"
                   :placeholder="t('common.searchMenu')"
+                  :show-theme-settings="true"
                 />
-                <Notification />
-                <LanguageSwitch mode="dropdown" size="icon" variant="ghost" />
-                <ThemeSwitcher />
-                <ThemeSettings />
                 <DropdownMenu v-if="themeStore.layoutMode === 'top-nav'">
                   <DropdownMenuTrigger as-child>
                     <Button
@@ -924,7 +911,7 @@ onUnmounted(() => {
                       :aria-label="t('common.userMenu')"
                       class="relative group"
                     >
-                      <UserAvatar
+                      <LayoutSidebarUserAvatar
                         :src="userStore.defaultAvatar"
                         :name="userStore.user?.name || 'Admin'"
                         size="md"

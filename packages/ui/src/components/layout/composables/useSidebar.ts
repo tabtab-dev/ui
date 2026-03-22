@@ -1,4 +1,4 @@
-import type { SidebarConfig, SidebarMenuItem } from '../sidebar/config'
+import type { SidebarConfig, LayoutSidebarMenuItem } from '../sidebar/config'
 import { computed, onUnmounted, ref, watch, type WatchStopHandle } from 'vue'
 import { useWindowSize } from '@vueuse/core'
 import { defaultSidebarConfig } from '../sidebar/config'
@@ -33,7 +33,7 @@ function getSavedState(): SidebarState | null {
  * @param config - 侧边栏配置
  * @returns 侧边栏状态和方法
  */
-export function useSidebar(config: SidebarConfig = defaultSidebarConfig) {
+export function useLayoutSidebar(config: SidebarConfig = defaultSidebarConfig) {
   const { width: windowWidth } = useWindowSize()
 
   /**
@@ -258,4 +258,4 @@ export function useSidebar(config: SidebarConfig = defaultSidebarConfig) {
 }
 
 export { defaultSidebarConfig }
-export type { SidebarConfig, SidebarMenuItem }
+export type { SidebarConfig, LayoutSidebarMenuItem }

@@ -5,33 +5,33 @@
   "description": "Personal UI Component Library Monorepo",
   "type": "module",
   "scripts": {
-    "dev": "tabtab-dev",
+    "dev": "node internal/dev-cli/index.mjs",
     "dev:admin": "pnpm --filter @tabtab/admin dev",
     "dev:playground": "pnpm --filter @tabtab/playground dev",
-    "build": "pnpm -r --filter @tabtab/vite-config --filter @tabtab/node-utils --filter @tabtab/utils --filter @tabtab/ui --filter @tabtab/styles build && vp run -r build",
+    "build": "pnpm -r build",
     "test": "vp test",
     "test:run": "vp test run",
     "check": "vp check",
     "lint": "vp lint",
-    "cache:clean": "vp cache clean",
+    "clean": "node internal/dev-cli/index.mjs --clean",
+    "clean:all": "node internal/dev-cli/index.mjs --clean --all",
+    "clean:deep": "node internal/dev-cli/index.mjs --clean --deep",
     "fmt": "vp fmt",
-    "clean": "vp run -r clean",
     "stub": "pnpm -r --filter './packages/*' --filter './internal/*' run stub"
   },
   "devDependencies": {
-    "@tabtab/node-utils": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
-    "@voidzero-dev/vite-plus-core": "latest",
-    "@voidzero-dev/vite-plus-test": "latest",
+    "@voidzero-dev/vite-plus-core": "0.1.13",
+    "@voidzero-dev/vite-plus-test": "0.1.13",
     "rimraf": "catalog:",
     "typescript": "catalog:",
-    "vite-plus": "latest",
+    "vite-plus": "0.1.13",
     "vue-sfc-transformer": "catalog:"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
-    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.1.13",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@0.1.13"
   },
   "engines": {
     "node": ">=20"

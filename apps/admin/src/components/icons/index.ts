@@ -1,6 +1,0 @@
-export { default as SunIcon } from './SunIcon.vue'
-export { default as MoonIcon } from './MoonIcon.vue'
-export { default as MonitorIcon } from './MonitorIcon.vue'
-export { default as SettingsIcon } from './SettingsIcon.vue'
-export { default as ResetIcon } from './ResetIcon.vue'
-export { default as BellIcon } from './BellIcon.vue'

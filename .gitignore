@@ -46,6 +46,13 @@ Desktop.ini
 coverage
 *.lcov
 
+# Vite cache
+node_modules/.vite
+node_modules/.vitest
+
+# tsdown cache
+.tsdown
+
 # TypeScript cache
 *.tsbuildinfo
 
@@ -56,3 +63,9 @@ coverage
 *.tmp
 *.temp
 .cache
+
+# Package manager locks (pnpm uses pnpm-lock.yaml)
+# Keep pnpm-lock.yaml for reproducibility
+.trae/documents/*
+.trae/specs/*
+.trae/plans/*

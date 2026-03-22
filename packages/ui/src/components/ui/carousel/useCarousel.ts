@@ -1,10 +1,10 @@
-import type { UnwrapRefCarouselApi as CarouselApi, CarouselEmits, CarouselProps } from './interface'
+import type { UnwrapRefCarouselApi as CarouselApi, CarouselEmits, CarouselProps, CarouselReturnValue } from './interface'
 import { createInjectionState } from '@vueuse/core'
 import emblaCarouselVue from 'embla-carousel-vue'
 import { onMounted, ref } from 'vue'
 
 const [useProvideCarousel, useInjectCarousel] = createInjectionState(
-  ({ opts, orientation, plugins }: CarouselProps, emits: CarouselEmits) => {
+  ({ opts, orientation, plugins }: CarouselProps, emits: CarouselEmits): CarouselReturnValue => {
     const [emblaNode, emblaApi] = emblaCarouselVue(
       {
         ...opts,

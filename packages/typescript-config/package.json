@@ -9,8 +9,5 @@
     ".": "./base.json",
     "./base": "./base.json",
     "./vue": "./vue.json"
-  },
-  "scripts": {
-    "clean": "echo 'No dist to clean'"
   }
 }

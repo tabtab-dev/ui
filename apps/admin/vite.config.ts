@@ -1,5 +1,20 @@
-import { defineApplicationConfig } from '@tabtab/vite-config'
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import ui from '@tabtab/ui/vite'
+import path from 'node:path'
 
-export default defineApplicationConfig({
-  port: 3001,
+export default defineConfig({
+  plugins: [
+    vue(),
+    ui(),
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+  server: {
+    port: 3001,
+    host: true,
+  },
 })

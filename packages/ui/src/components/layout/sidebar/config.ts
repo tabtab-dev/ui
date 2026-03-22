@@ -3,7 +3,7 @@ import type { Component } from 'vue'
 /**
  * 侧边栏菜单项
  */
-export interface SidebarMenuItem {
+export interface LayoutSidebarMenuItem {
   /** 唯一标识 */
   key: string
   /** 菜单标题 */
@@ -13,7 +13,7 @@ export interface SidebarMenuItem {
   /** 图标名称或组件 */
   icon?: Component | string
   /** 子菜单 */
-  children?: SidebarMenuItem[]
+  children?: LayoutSidebarMenuItem[]
   /** 是否禁用 */
   disabled?: boolean
   /** 是否默认展开 */
@@ -27,7 +27,7 @@ export interface SidebarMenuItem {
  */
 export interface SidebarConfig {
   /** 菜单列表 */
-  menus: SidebarMenuItem[]
+  menus: LayoutSidebarMenuItem[]
   /** 折叠状态宽度（px） */
   collapsedWidth: number
   /** 展开状态最小宽度（px） */

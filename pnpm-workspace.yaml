@@ -5,7 +5,7 @@ packages:
 
 catalog:
   '@internationalized/date': '^3.12.0'
-  '@tailwindcss/vite': '^4.2.1'
+  '@tailwindcss/vite': '^4.2.2'
   '@tanstack/vue-table': '^8.21.3'
   '@types/node': '^25.0.0'
   '@unovis/vue': '^1.6.4'
@@ -38,5 +38,5 @@ catalog:
   'zod': '^3.24.0'
 
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
+  vite: npm:@voidzero-dev/vite-plus-core@0.1.13
+  vitest: npm:@voidzero-dev/vite-plus-test@0.1.13

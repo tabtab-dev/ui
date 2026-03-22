@@ -21,7 +21,6 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "stub": "tsdown",
-    "clean": "rimraf dist",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
