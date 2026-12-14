@@ -12,6 +12,11 @@
   Vue 3 + TypeScript + Vite Plus + Tailwind CSS v4 现代化组件库
 </p>
 
+
+<p align="center">
+  最新版前往 https://ui.tagtag.cn 
+</p>
+
 ---
 
 ## ✨ 预览
